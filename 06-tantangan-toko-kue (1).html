@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3e8">
+<title>Damping Mission · Misi Besar: Toko Kue Menghadapi Tantangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1d4d3b;--leaf:#5fb36a;--orange:#f2802e;--od:#b95b17;--paper:#fffaf0;--line:#ead9b3;--ink:#2a2118;--soft:#6a5b49;--fd:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font:700 1.05rem/1.55 var(--fb);color:var(--ink);background:linear-gradient(180deg,#8fd3e8,#c9ecf4 45%,#fff1cf) fixed;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto 12px}
+.brand,.dots{background:rgba(255,250,240,.92);border-radius:999px;padding:6px 14px;font:800 .85rem var(--fd);letter-spacing:.06em;color:var(--forest)}
+.dots{display:flex;gap:5px;padding:9px 12px}.dots i{width:9px;height:9px;border-radius:50%;background:#e4d6b6;transition:.4s}.dots i.on{width:24px;background:var(--orange)}.dots i.done{background:var(--leaf)}
+main{max-width:620px;margin:0 auto}
+.card{background:var(--paper);border-radius:28px;padding:24px 20px;box-shadow:0 24px 40px -24px rgba(29,77,59,.6),0 0 0 4px rgba(255,255,255,.65)}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+h2{font:800 clamp(1.5rem,6vw,2rem)/1.1 var(--fd);color:var(--forest);margin:6px 0 8px;outline:0}
+p{margin:0 0 10px}
+.tag{display:inline-block;background:var(--forest);color:#fff6e1;font:700 .75rem var(--fd);letter-spacing:.14em;padding:3px 12px;border-radius:99px}
+.btn{min-height:54px;padding:10px 26px;border:0;border-radius:99px;font:800 1.2rem var(--fd);color:#3b1d05;background:linear-gradient(#ffd458,#ffb52e);box-shadow:0 5px 0 var(--od);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--od)}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;font:700 .92rem var(--fb);cursor:pointer;padding:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.av{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 12px -8px #000;font-size:2rem}
+.lbl{font:700 .95rem var(--fd);color:var(--forest);display:block;margin-top:6px}
+.fb{min-height:1.5em;margin-top:10px;font-weight:800}.fb.ok,.fb.no,.fb.q{padding:10px 14px;border-radius:16px}.fb p:last-child{margin:0}
+.ok{background:#e3f4e0;color:var(--forest)}.no{background:#ffe9e5;color:#a02d22}.q{background:#fff1cf;color:#7a4a1d}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{padding:12px 16px;text-align:left;border:3px solid var(--line);border-radius:18px;background:#fff;font:800 1.05rem var(--fb);cursor:pointer;color:var(--ink)}
+.opt:disabled{opacity:.5;cursor:default}.opt.sel{border-color:var(--orange);background:#ffe2b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#e3f4e0;color:var(--forest);padding:5px 12px;border-radius:99px;font-weight:800;font-size:.88rem}.chip.w{background:#fff1cf;color:var(--od)}
+.center{text-align:center}.big{font-size:1.2rem}
+.pts{font:800 3rem/1 var(--fd);color:var(--od)}
+ul.l{padding-left:20px;margin:6px 0}ol.l{padding-left:22px}
+.beat{animation:pop .5s both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.ck{margin:10px 0;padding:10px;background:#fff;border-radius:18px;border:3px solid var(--line)}
+.say{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0;font-weight:800}
+.stage{text-align:center;font-size:2.4rem;letter-spacing:4px;line-height:1.3}
+.stage span{display:inline-block;animation:bnc 1.2s ease-in-out infinite}@keyframes bnc{50%{transform:translateY(-8px)}}
+textarea{resize:vertical}
+.frin{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0}.frin input{padding:8px;text-align:center;font:800 1.3rem var(--fd);border:3px solid var(--line);border-radius:14px;width:84px}
+.fr2{display:grid;gap:4px}.fr2 i{display:block;height:4px;background:var(--od);border-radius:3px}
+.rep{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}.rep th,.rep td{padding:6px 8px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+.gls{display:inline-flex;align-items:flex-end;flex-wrap:wrap;gap:2px}.gl{position:relative;display:inline-block;width:32px;height:56px;border:3px solid #7aa7b8;border-top:0;border-radius:0 0 9px 9px;background:#eaf7fb;overflow:hidden}.gl i{position:absolute;left:0;right:0;bottom:0;background:#f4c15d}.gl::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 calc(100%/var(--d) - 2px),rgba(0,0,0,.3) calc(100%/var(--d) - 2px) calc(100%/var(--d)))}
+.ing{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.shop{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;border:4px solid;border-radius:18px;margin:6px 0;font:800 1.05rem var(--fd);color:var(--ink)}.shop.big{font-size:1.4rem;padding:14px}.shop .lg{font-size:1.8rem}
+.pk{border:3px solid transparent;cursor:pointer;font:800 .88rem var(--fb)}.pk.on{border-color:var(--orange);background:#ffe2b8}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcd{display:grid;gap:2px;justify-items:center;padding:10px;border:3px solid var(--line);border-radius:18px;background:#fff;font:800 1rem var(--fb);cursor:pointer;color:var(--ink)}.pcd.on{border-color:var(--orange);background:#ffe2b8}.pcd small{color:var(--soft)}
+.bad{color:#a02d22}.good{color:var(--forest)}
+.sc{display:block;width:100%;border:3px solid var(--line);border-radius:18px;padding:10px 14px;background:#fff;margin:8px 0;cursor:pointer;text-align:left;font:700 .95rem/1.45 var(--fb);color:var(--ink)}.sc.sel{border-color:var(--orange);background:#ffe2b8}.sc h3{margin:0 0 4px;font:800 1.1rem var(--fd);color:var(--forest)}.sc ul{margin:4px 0 0;padding-left:18px}
+.ordl{display:grid;gap:6px;margin:8px 0}.ordl div{display:flex;justify-content:space-between;gap:8px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px}
+.rh{font:800 1.05rem var(--fd);color:var(--forest);margin:14px 0 4px}
+@page{margin:12mm}
+@media print{body *{visibility:hidden}#card,#card *{visibility:visible}#card{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">DAMPING MISSION</span><div class="dots" id="dots" role="img" aria-label="Langkah 1 dari 7"></div></div>
+<main id="app" aria-live="polite"></main>
+<noscript><p>Halaman ini membutuhkan JavaScript agar petualangannya bisa berjalan.</p></noscript>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+/* Kunci HTML 05 (hanya dibaca) dan kunci HTML 06 */
+var KEY='dampingMission:piknik-pecahan:v1',K5S='dampingMission:piknik-pecahan:toko:v1',K5R='dampingMission:piknik-pecahan:toko:hasil:v1';
+var KS='dampingMission:piknik-pecahan:tantangan:v1',KK='dampingMission:piknik-pecahan:tantangan:hasil:v1',OB='dampingMission:piknik-pecahan:outbox:v1';
+var mem={},st=(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return{getItem:function(k){return mem[k]||null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]}}}})();
+function jget(k,d){try{var r=st.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function jset(k,v){try{st.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var R=jget(KEY,null),P=R&&R.participant,hasP=!!P;
+if(!P)P={nickname:'Petualang',code:'TANPA-KODE',avatarId:'penjelajah'};
+var AV={penjelajah:['#d9f0c9','🧭'],cermat:['#cdeee9','🔍'],gesit:['#ffe2b8','⚡'],ceria:['#ffd6d1','😄'],pintar:['#e5dcf7','💡'],berani:['#fff0b3','🦁']};
+function av(){var a=AV[P.avatarId]||AV.penjelajah;return'<span class="av" style="background:'+a[0]+'">'+a[1]+'</span>'}
+var WA='6285715766675',WAV='+62 857-1576-6675';
+var S,RES,I,bi=0;
+
+/* Pecahan (aritmetika pecahan eksak) */
+function g(a,b){return b?g(b,a%b):Math.abs(a)}
+function F(n,d){d=d||1;if(d<0){n=-n;d=-d}var k=g(n,d)||1;return{n:n/k,d:d/k}}
+function ad(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sb(a,b){return F(a.n*b.d-b.n*a.d,a.d*b.d)}
+function ml(a,b){return F(a.n*b.n,a.d*b.d)}
+function dv(a,b){return F(a.n*b.d,a.d*b.n)}
+function eqF(a,b){return a.n===b.n&&a.d===b.d}
+function fs(a){var w=Math.floor(a.n/a.d),r=a.n%a.d;return a.d===1?''+a.n:(w?w+' '+r+'/'+a.d:a.n+'/'+a.d)}
+
+/* Data (sama dengan HTML 05) */
+var ING=[['Tepung','🌾'],['Gula','🍬'],['Susu','🥛'],['Mentega','🧈']];
+var PRODS=[{n:'Bolu',e:'🍰',r:[F(3,4),F(1,2),F(1,4),F(1,2)]},{n:'Brownies',e:'🍫',r:[F(1,2),F(3,4),F(1,4),F(2,3)]},{n:'Pancake',e:'🥞',r:[F(2,3),F(1,4),F(1,2),F(1,3)]},{n:'Cupcake',e:'🧁',r:[F(3,4),F(1,3),F(1,2),F(1,4)]}];
+var LOGOS=['🌈','⭐','🐻','🌸','🚀','🦋'];
+var TH=[['Pelangi','#ffd6d1','#ee5b4f'],['Mint','#cdeee9','#2a9d8f'],['Madu','#fff0b3','#f2802e'],['Ungu','#e5dcf7','#7b5ea7']];
+var SL={dikuasai:['🌟','Sudah dikuasai'],mulai:['👍','Mulai memahami'],latihan:['🔁','Perlu latihan'],belum:['🤝','Belum memahami']};
+var TG={hit:'menghitung',kon:'konsep',ops:'memilih operasi',app:'menerapkan pada masalah'};
+var STN={A:'A · Buat semua pesanan sekaligus',B:'B · Bagi menjadi dua kelompok',C:'C · Atur ulang sesuai bahan tersedia'};
+var OPS={c1a:['x'],c1b:['x'],c1c:['+'],c1q:['x'],c1g:['x'],c1s:['x'],c1m:['x'],c2a:['+'],c2b:['-'],c2c:['-'],c2d:['-'],c2e:['+'],c3a:['/'],c3b:['/'],c3c:['/'],c3d:['/'],c3e:['/'],c3f:['/'],c4a:['x'],c4b:['x'],c4c:['+'],c4d:['-'],c4e:['/'],c5a:['x','-'],c5b:['x','+'],c5c:['x','+'],ev1:['x'],ev2:['+'],ev3:['-'],ev4:['/'],ev5:['x','+'],ev6:['-','/'],ev7:['/'],ev8:['x'],ev9:['+','-']};
+var GR=[['c1','Tantangan 1 · Pesanan berubah'],['c2','Tantangan 2 · Bahan tidak cukup'],['c3','Tantangan 3 · Bagi bahan dengan tepat'],['c4','Tantangan 4 · Pesanan campuran'],['c5','Tantangan 5 · Hitungan strategi'],['ev','Evaluasi akhir']];
+
+function box(){return{t:'',tries:0,first:null,ans:null,fin:null,hints:0,err:[],ok:false,rev:false,paid:false,ms:0}}
+function reset(){S={t0:Date.now(),last:Date.now(),sec:0,pts:0,stage:'story',src:null,done5:false,o5:null,shop:{name:'',logo:0,theme:0,prod:null},q:{},dec:{ch:null,fac:[],why:'',done:false},pres:{e1:'',e2:''}}}
+function save(){jset(KS,S)}
+
+/* Membaca hasil HTML 05 (hanya baca, tidak mengubah) */
+function load05(){var s=jget(K5S,null),r=jget(K5R,null),sh=s&&s.shop,pi=null,nm='',lg=0,th=0,o=null,i;
+ if(sh&&typeof sh.prod==='number'&&PRODS[sh.prod]){pi=sh.prod;nm=sh.name||'';lg=LOGOS[sh.logo]?sh.logo:0;th=TH[sh.theme]?sh.theme:0}
+ if(r){if(pi==null&&r.product)for(i=0;i<PRODS.length;i++)if(PRODS[i].n===r.product)pi=i;if(!nm)nm=r.shopName||'';if(r.orders&&r.orders.total)o=r.orders}
+ if(pi==null)return null;
+ if(!o&&s&&s.n)o={initial:s.n,added:2,total:s.n+2};
+ return{prod:pi,name:nm||'Tokoku',logo:lg,theme:th,o5:o,done:!!(r&&r.status==='completed')}}
+
+/* Semua angka tantangan dihitung dari resep produk (eksak) */
+function D(){var p=PRODS[S.shop.prod],r=p.r,o={p:p,r:r,N:5},i;
+ o.need=[];for(i=0;i<4;i++)o.need.push(ml(F(5),r[i]));
+ o.stock=[sb(o.need[0],F(1,2)),ad(o.need[1],F(1,4)),sb(o.need[2],F(3,4)),sb(o.need[3],F(1,4))];
+ o.rak=sb(o.stock[0],F(1,4));o.kal=F(1,4);
+ o.cut=[F(1,2),F(0),F(3,4),F(1,4)];o.buy=F(3,2);
+ o.n0=o.need[0];o.q=F(7,2);o.X=ml(o.q,r[1]);
+ o.ord=[F(2),F(3,2),F(1,2)];o.ot=o.ord.map(function(x){return ml(x,r[0])});o.tot=ml(F(4),r[0]);o.sisa=sb(F(4),o.tot);o.ext=dv(o.sisa,r[0]);
+ o.Z=ml(F(9,2),r[0]);o.n6=ml(F(6),r[0]);o.buyA=sb(o.n6,o.Z);o.tA=F(11,4);o.tB=F(9,4);o.tC=F(3,2);o.dl=F(5,2);o.leftC=sb(o.Z,ml(F(4),r[0]));
+ return o}
+
+/* Tampilan */
+function tag(t){return'<span class="tag">'+t+'</span>'}
+function setDots(s){var d=$('#dots');if(!d.children.length)d.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i>';for(var i=0;i<7;i++)d.children[i].className=i<s?'done':(i===s?'on':'');d.setAttribute('aria-label','Langkah '+(s+1)+' dari 7')}
+function show(h,step){var n=Date.now();S.sec+=Math.min(300,(n-S.last)/1000);S.last=n;setDots(step);$('#app').innerHTML='<section class="card pop">'+h+'</section>';window.scrollTo(0,0);var f=$('#app h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+function fb(c,h){var e=$('#fb');e.className='fb '+c;e.innerHTML=h}
+function nm(){var v=$('#nm');if(v&&v.value.trim())P.nickname=v.value.trim().slice(0,16)}
+function say(t,d){return'<div class="say beat" style="animation-delay:'+(d||0)+'s">🦉 '+t+'</div>'}
+function gl(k,d){return'<span class="gl" style="--d:'+d+'"><i style="height:'+(100*k/d)+'%"></i></span>'}
+function gls(a){var w=Math.floor(a.n/a.d),r=a.n%a.d,h='',i;for(i=0;i<w;i++)h+=gl(a.d,a.d);if(r)h+=gl(r,a.d);if(!h)h=gl(0,a.d);return'<span class="gls">'+h+'</span>'}
+function banner(big){var s=S.shop;return'<div class="shop'+(big?' big':'')+'" style="background:'+TH[s.theme][1]+';border-color:'+TH[s.theme][2]+'"><span class="lg">'+LOGOS[s.logo]+'</span><b>'+esc(s.name||'Tokoku')+'</b>'+(s.prod!=null?'<span class="lg">'+PRODS[s.prod].e+'</span>':'')+'</div>'+(S.src==='sim'?'<p class="chip w" style="margin:0 0 6px">SIMULASI · data contoh</p>':'')}
+function go(n){S.stage=n;save();G[n]()}
+function cut(s,n){s=String(s==null?'-':s);return esc(s.length>n?s.slice(0,n)+'…':s)}
+
+/* Mesin soal */
+function FRi(k,t,q,val,w,h,vis,cand,ops){return{k:k,ty:'fr',t:t,q:q,val:val,w:w,h:h,vis:vis||'',cand:cand||[],ops:ops}}
+function MCi(k,t,q,o,a,w,h,vis,e,ops){return{k:k,ty:'mc',t:t,q:q,o:o,a:a,w:w,h:h,vis:vis||'',e:e||'kon',ops:ops}}
+function mk(list,tg,stp){list.forEach(function(o){if(!o.tg)o.tg=tg;o.st=stp});return list}
+function item(o,i,N,after){I={o:o,i:i,N:N,after:after,sel:null,t:Date.now(),w:0};if(!S.q[o.k])S.q[o.k]=box();S.q[o.k].t=o.t;
+ var h='<span class="tag">'+(N>1?o.tg+' · '+(i+1)+'/'+N:o.tg)+'</span><h2>'+o.t+'</h2>'+(o.nb?'':banner())+o.vis+'<p class="big">'+o.q+'</p>';
+ if(o.ty==='mc')h+='<div class="opts">'+o.o.map(function(t,j){return'<button class="opt" data-a="sel" data-v="'+j+'">'+t+'</button>'}).join('')+'</div>';
+ else h+='<div class="frin"><input id="fw" inputmode="numeric" placeholder="bulat" aria-label="bilangan bulat"><span class="fr2"><input id="fn" inputmode="numeric" placeholder="atas" aria-label="pembilang"><i></i><input id="fd" inputmode="numeric" placeholder="bawah" aria-label="penyebut"></span></div><p class="center" style="font-size:.85rem;margin:0">Kolom "bulat" boleh dikosongkan. Jawaban bilangan bulat cukup diisi di kolom "bulat".</p>';
+ h+='<div id="fb" class="fb"></div><div class="act"><button class="btn" id="ck" data-a="ck">Periksa jawaban</button><button class="link" id="hb" data-a="hnt" hidden>Minta petunjuk</button><button class="link" id="rv" data-a="rv" hidden>Tunjukkan caranya</button><button class="btn" id="nx" data-a="inx" hidden>Lanjutkan ›</button></div>';
+ show(h,o.st)}
+function sel(i){if(I.lock)return;I.sel=+i;Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b,j){b.classList.toggle('sel',j===+i)})}
+function grade(o){var w,n,d,N,D2,a,i,str;
+ if(o.ty==='mc'){if(I.sel==null)return{s:'empty',m:'Pilih satu jawaban dulu.'};return{s:I.sel===o.a?'ok':'bad',a:o.o[I.sel],e:o.e}}
+ w=$('#fw').value.trim();n=$('#fn').value.trim();d=$('#fd').value.trim();
+ if(w===''&&n===''&&d==='')return{s:'empty',m:'Tulis jawabanmu dulu.'};
+ w=w===''?0:parseInt(w,10);
+ if(n===''&&d===''){N=w;D2=1;n=0}else{if(n===''||d==='')return{s:'empty',m:'Isi pembilang dan penyebut.'};n=parseInt(n,10);D2=parseInt(d,10);if(!(D2>0)||isNaN(n)||isNaN(w))return{s:'empty',m:'Penyebut harus lebih dari 0.'};N=w*D2+n}
+ if(isNaN(N))return{s:'empty',m:'Tulis angka dengan benar.'};
+ a=F(N,D2);str=(w?w+' ':'')+(n?n+'/'+D2:(w?'':'0'));
+ if(eqF(a,o.val))return{s:'ok',a:str};
+ for(i=0;i<o.cand.length;i++)if(eqF(a,o.cand[i][0]))return{s:'bad',a:str,e:o.cand[i][1],m:o.cand[i][2]};
+ return{s:'bad',a:str,e:'hit',m:'Hasilnya belum tepat.'}}
+function lockAll(){I.lock=true;Array.prototype.forEach.call(document.querySelectorAll('.opt,input,textarea'),function(e){e.disabled=true})}
+function ck(){var o=I.o,b=S.q[o.k],r=grade(o);if(r.s==='empty'){fb('q','<p>'+r.m+'</p>');return}
+ b.tries++;b.fin=r.a;b.ms+=Math.min(300000,Date.now()-I.t);I.t=Date.now();if(b.first===null){b.first=r.s==='ok';b.ans=r.a}
+ if(r.s==='ok'){b.ok=true;if(!b.paid){b.paid=true;S.pts+=Math.max(5,10+(b.first?5:0)-b.hints*2)}$('#ck').hidden=true;$('#hb').hidden=true;$('#rv').hidden=true;lockAll();fb('ok','<p>🎉 Tepat! '+o.w+'</p>');$('#nx').hidden=false;save();return}
+ b.err.push(r.e||'hit');I.w++;
+ if(I.w>=2){b.hints++;fb('no','<p>'+(r.m||'Belum tepat.')+' Petunjuk: '+o.h+'</p>')}else{fb('no','<p>'+(r.m||'Belum tepat.')+' Periksa lagi, ya. Kamu pasti bisa!</p>');$('#hb').hidden=false}
+ if(I.w>=4)$('#rv').hidden=false;save()}
+function hnt(){S.q[I.o.k].hints++;fb('q','<p>Petunjuk Kak Hoot: '+I.o.h+'</p>');save()}
+function rv(){var o=I.o,b=S.q[o.k];b.rev=true;b.ok=true;b.fin=o.ty==='fr'?fs(o.val):o.o[o.a];$('#ck').hidden=true;$('#hb').hidden=true;$('#rv').hidden=true;lockAll();fb('q','<p>Tidak apa-apa, kita lihat bersama. '+(o.ty==='fr'?'Jawabannya <b>'+fs(o.val)+'</b>. ':'')+o.w+' Nanti kamu bisa mencoba soal serupa lagi.</p>');$('#nx').hidden=false;save()}
+function inx(){I.after()}
+function run(list,i,after){while(i<list.length&&S.q[list[i].k]&&S.q[list[i].k].ok)i++;if(i>=list.length)return after();item(list[i],i,list.length,function(){run(list,i+1,after)})}
+
+/* Cerita */
+var BEATS=['Tokomu mulai dikenal banyak pelanggan!','Tapi hari ini ada pesanan besar. Kamu harus mengatur bahan, waktu, dan jumlah produksi dengan lebih cermat.','Masalahnya, beberapa hal berubah. Ada pesanan tambahan, bahan yang terbatas, dan pelanggan yang membutuhkan kue dalam jumlah berbeda.','Kamu siap menjadi kepala produksi?'];
+function story(){var sc='<div class="center">'+av()+'<p style="margin:4px 0 0">'+esc(P.nickname)+'</p></div><div class="stage" aria-hidden="true"><span>🦉</span><span>🏪</span><span>📦</span></div>',i;
+ if(!hasP&&bi===0)sc+='<p class="chip w">Data pendaftaranmu belum terbaca. Tulis nama panggilanmu dulu, ya.</p><input id="nm" maxlength="16" placeholder="Nama panggilanmu" value="'+(P.nickname==='Petualang'?'':esc(P.nickname))+'" style="width:100%;padding:12px 16px;font:800 1.1rem var(--fb);border:3px solid var(--line);border-radius:18px;margin-bottom:10px">';
+ for(i=0;i<=bi;i++)sc+=i===bi?say(BEATS[i]):'<div class="say">🦉 '+BEATS[i]+'</div>';
+ sc+='<div class="act">'+(bi<BEATS.length-1?'<button class="btn" data-a="beat">Lanjut ›</button>':'<button class="btn" data-a="s1">Siap, Kepala Produksi!</button>')+'</div>';
+ show(tag('TAHAP 06 · MISI BESAR')+'<h2>TOKO KUE MENGHADAPI TANTANGAN</h2>'+sc,0)}
+
+/* Data dari HTML 05 atau data contoh */
+function nodata(){if(S.shop.prod==null)S.shop.prod=0;
+ show(tag('DATA PROYEK 05')+'<h2>Data tokomu belum terbaca</h2>'+say('Aku tidak menemukan hasil Proyek Toko Kue (HTML 05) di perangkat ini. Mungkin proyek itu dibuka di perangkat atau peramban lain.')+'<p class="chip w">Kamu bisa mencoba membaca ulang, atau lanjut memakai <b>data contoh (SIMULASI)</b>. Data contoh tidak berasal dari tokomu.</p><p class="lbl">Pilih kue untuk data contoh</p><div class="prods">'+PRODS.map(function(p,i){return'<button class="pcd'+(S.shop.prod===i?' on':'')+'" data-a="simp" data-v="'+i+'"><span style="font-size:2.4rem">'+p.e+'</span><b>'+p.n+'</b></button>'}).join('')+'</div><div class="act"><button class="btn" data-a="simgo">Lanjut dengan Data Contoh</button><button class="link" data-a="rl">Coba baca data HTML 05 lagi</button></div>',0)}
+function simp(v){S.shop.prod=+v;Array.prototype.forEach.call(document.querySelectorAll('.pcd'),function(e){e.classList.toggle('on',e.dataset.v===v)})}
+function simgo(){S.src='sim';S.shop={name:'Toko Kue Ceria',logo:0,theme:0,prod:S.shop.prod==null?0:S.shop.prod};S.o5=null;S.done5=false;save();recap()}
+function recap(){if(!S.src){var l=load05();if(!l)return nodata();S.shop={name:l.name,logo:l.logo,theme:l.theme,prod:l.prod};S.o5=l.o5;S.done5=l.done;S.src='05';save()}
+ var d=D(),o=S.o5;
+ show(tag('DATA DARI PROYEK 05')+'<h2>Tokomu hari ini</h2>'+banner(1)+(S.src==='05'&&!S.done5?'<p class="chip w">Proyek 05 belum selesai, tetapi data tokomu terbaca. Kamu tetap bisa lanjut.</p>':'')+(S.src==='sim'?'<p class="chip w">Ini data contoh (SIMULASI), bukan hasil proyek 05-mu.</p>':'')
+ +'<div class="ck"><b>Produk:</b> '+d.p.e+' '+d.p.n+'<br><b>Pesanan di proyek 05:</b> '+(o?o.initial+' loyang + '+o.added+' tambahan = <b>'+o.total+' loyang</b>':'tidak tersedia')+'</div><p class="lbl">Resep dasar · 1 loyang</p>'
+ +ING.map(function(x,i){return'<div class="ck ing"><div><b>'+x[1]+' '+x[0]+'</b><br>'+fs(d.r[i])+' gelas</div>'+gls(d.r[i])+'</div>'}).join('')
+ +'<p class="chip w">Resep simulasi untuk belajar pecahan, bukan resep memasak yang sudah diuji.</p><div class="act"><button class="btn" data-a="gc" data-v="c1">Mulai Tantangan 1</button></div>',0)}
+
+/* Pesan galat dan petunjuk umum */
+function MJ(n){return'Kamu menjumlahkan. Pesanan '+n+' loyang berarti resep dibuat '+n+' kali, jadi dikalikan '+n+'.'}
+function HK(n){return'Kalikan '+n+' dengan pembilang. Penyebut tetap. Lalu sederhanakan atau ubah ke pecahan campuran.'}
+
+/* TANTANGAN 1 · Pesanan berubah */
+function c1(){var d=D();show(tag('TANTANGAN 1 · PESANAN BERUBAH')+'<h2>Pesanan berubah!</h2>'+banner()+say('Awalnya pelanggan memesan <b>2 loyang '+d.p.n+'</b>, lalu menambah <b>3 loyang</b>. Kamu perlu menghitung bahan untuk <b>5 loyang</b>.')+'<p class="lbl">Resep dasar · 1 loyang</p>'+ING.map(function(x,i){return'<div class="ck ing"><div><b>'+x[1]+' '+x[0]+'</b><br>'+fs(d.r[i])+' gelas</div>'+gls(d.r[i])+'</div>'}).join('')+'<div class="act"><button class="btn" data-a="gr" data-v="c1">Mulai Menghitung</button></div>',1)}
+function c1Items(){var d=D(),r=d.r,L=[],a=ml(F(2),r[0]),b=ml(F(3),r[0]),vx=function(i,n){return gls(r[i])+' <b>× '+n+'</b>'};
+ L.push(FRi('c1a','Tepung untuk pesanan awal','Pesanan awal: <b>2 loyang</b> '+d.p.n+'. Resep 1 loyang memakai <b>'+fs(r[0])+' gelas tepung</b>. Berapa gelas tepung untuk 2 loyang?',a,'2 × '+fs(r[0])+' = '+fs(a)+' gelas tepung.',HK(2),vx(0,2),[[ad(r[0],F(2)),'ops',MJ(2)],[r[0],'app','Itu hanya untuk 1 loyang. Pesanannya 2 loyang.']],OPS.c1a));
+ L.push(FRi('c1b','Tepung untuk tambahan','Pelanggan menambah <b>3 loyang</b>. Berapa gelas tepung untuk 3 loyang tambahan itu?',b,'3 × '+fs(r[0])+' = '+fs(b)+' gelas tepung.',HK(3),vx(0,3),[[ad(r[0],F(3)),'ops',MJ(3)],[r[0],'app','Itu hanya untuk 1 loyang. Tambahannya 3 loyang.']],OPS.c1b));
+ L.push(FRi('c1c','Total tepung','Pesanan awal membutuhkan <b>'+fs(a)+' gelas</b> dan tambahan membutuhkan <b>'+fs(b)+' gelas</b>. Berapa gelas total tepung?',d.need[0],fs(a)+' + '+fs(b)+' = '+fs(d.need[0])+' gelas. Cek: 5 × '+fs(r[0])+' = '+fs(d.need[0])+'. Hasilnya sama!','Dua bagian yang digabung dijumlahkan. Samakan penyebut jika berbeda.',gls(a)+' <b>+</b> '+gls(b),[[ml(a,b),'ops','Kamu mengalikan. Dua jumlah yang digabung dijumlahkan.'],[a,'app','Itu baru pesanan awal. Tambahan belum ikut dijumlahkan.'],[b,'app','Itu baru tambahan. Pesanan awal belum ikut dijumlahkan.']],OPS.c1c));
+ L.push(MCi('c1q','Cara cepat','Ada cara cepat menghitung bahan untuk <b>5 loyang</b> sekaligus. Cara mana yang benar?',['Mengalikan takaran 1 loyang dengan 5','Menjumlahkan takaran 1 loyang dengan 5','Mengalikan penyebut takaran dengan 5'],0,'2 loyang + 3 loyang = 5 loyang, jadi takaran 1 loyang dikali 5. Hasilnya sama dengan menjumlahkan dua bagian.','Pikirkan: resep dibuat 5 kali. Pecahan dijumlahkan 5 kali sama dengan dikali 5.',gls(d.r[0])+' <b>× 5</b>','kon',OPS.c1q));
+ [['c1g',1],['c1s',2],['c1m',3]].forEach(function(z){var i=z[1];L.push(FRi(z[0],ING[i][1]+' '+ING[i][0]+' untuk 5 loyang','Resep 1 loyang memakai <b>'+fs(r[i])+' gelas '+ING[i][0].toLowerCase()+'</b>. Berapa gelas '+ING[i][0].toLowerCase()+' untuk <b>5 loyang</b>?',d.need[i],'5 × '+fs(r[i])+' = '+fs(d.need[i])+' gelas '+ING[i][0].toLowerCase()+'.',HK(5),vx(i,5),[[ad(r[i],F(5)),'ops',MJ(5)],[r[i],'app','Itu hanya untuk 1 loyang. Pesanannya 5 loyang.']],OPS[z[0]]))});
+ return L}
+
+/* TANTANGAN 2 · Bahan tidak cukup */
+function c2(){var d=D();show(tag('TANTANGAN 2 · BAHAN TIDAK CUKUP')+'<h2>Cek gudang!</h2>'+banner()+say('Kebutuhan untuk 5 loyang sudah kamu hitung. Sekarang kita periksa persediaan di gudang.')
+ +'<div class="ck ing"><div><b>🌾 Tepung</b><br>Butuh '+fs(d.need[0])+' gelas<br>Di rak: '+fs(d.rak)+' gelas · di kaleng: '+fs(d.kal)+' gelas</div>'+gls(d.rak)+'</div>'
+ +[1,2,3].map(function(i){return'<div class="ck ing"><div><b>'+ING[i][1]+' '+ING[i][0]+'</b><br>Butuh '+fs(d.need[i])+' gelas<br>Tersedia '+fs(d.stock[i])+' gelas</div>'+gls(d.stock[i])+'</div>'}).join('')
+ +'<div class="act"><button class="btn" data-a="gr" data-v="c2">Periksa Persediaan</button></div>',2)}
+function c2Items(){var d=D(),L=[],vv=function(a,b){return gls(a)+' <b>vs</b> '+gls(b)};
+ L.push(FRi('c2a','Tepung yang tersedia','Tepung di rak ada <b>'+fs(d.rak)+' gelas</b> dan di kaleng ada <b>'+fs(d.kal)+' gelas</b>. Berapa gelas tepung yang tersedia seluruhnya?',d.stock[0],fs(d.rak)+' + '+fs(d.kal)+' = '+fs(d.stock[0])+' gelas.','Persediaan di dua tempat dijumlahkan. Samakan penyebut jika berbeda.',gls(d.rak)+' <b>+</b> '+gls(d.kal),[[d.rak,'app','Itu hanya tepung di rak. Tepung di kaleng belum ikut dijumlahkan.'],[ml(d.rak,d.kal),'ops','Kamu mengalikan. Persediaan dari dua tempat dijumlahkan.']],OPS.c2a));
+ L.push(FRi('c2b','Kekurangan tepung','Kebutuhan tepung <b>'+fs(d.need[0])+' gelas</b>, tersedia <b>'+fs(d.stock[0])+' gelas</b>. Berapa gelas tepung yang kurang?',d.cut[0],fs(d.need[0])+' − '+fs(d.stock[0])+' = '+fs(d.cut[0])+' gelas yang kurang.','Kekurangan = kebutuhan dikurangi persediaan.',vv(d.need[0],d.stock[0]),[[ad(d.need[0],d.stock[0]),'ops','Kamu menjumlahkan. Kekurangan dicari dengan pengurangan.'],[d.need[0],'app','Itu kebutuhan, belum dikurangi persediaan.'],[d.stock[0],'app','Itu persediaan. Yang ditanya kekurangannya.']],OPS.c2b));
+ L.push(FRi('c2c','Gula: cukup atau tidak?','Kebutuhan gula <b>'+fs(d.need[1])+' gelas</b>, tersedia <b>'+fs(d.stock[1])+' gelas</b>. Berapa gelas gula yang <b>tersisa</b>?',F(1,4),fs(d.stock[1])+' − '+fs(d.need[1])+' = 1/4 gelas sisa. Gula cukup, tidak perlu dibeli.','Persediaan lebih besar dari kebutuhan. Sisa = persediaan dikurangi kebutuhan.',vv(d.stock[1],d.need[1]),[[ad(d.need[1],d.stock[1]),'ops','Kamu menjumlahkan. Sisa dicari dengan pengurangan.'],[d.stock[1],'app','Itu persediaan. Yang ditanya sisa setelah dipakai.']],OPS.c2c));
+ L.push(FRi('c2d','Kekurangan susu','Kebutuhan susu <b>'+fs(d.need[2])+' gelas</b>, tersedia <b>'+fs(d.stock[2])+' gelas</b>. Berapa gelas susu yang kurang?',d.cut[2],fs(d.need[2])+' − '+fs(d.stock[2])+' = '+fs(d.cut[2])+' gelas yang kurang.','Kekurangan = kebutuhan dikurangi persediaan.',vv(d.need[2],d.stock[2]),[[ad(d.need[2],d.stock[2]),'ops','Kamu menjumlahkan. Kekurangan dicari dengan pengurangan.'],[d.need[2],'app','Itu kebutuhan, belum dikurangi persediaan.']],OPS.c2d));
+ L.push(FRi('c2e','Total yang harus dibeli','Mentega kurang <b>1/4 gelas</b> (sudah dihitung Kak Hoot). Jumlahkan kekurangan <b>tepung</b>, <b>susu</b>, dan <b>mentega</b>. Berapa gelas bahan tambahan yang harus dibeli?',d.buy,fs(d.cut[0])+' + '+fs(d.cut[2])+' + 1/4 = '+fs(d.buy)+' gelas bahan yang harus dibeli.','Jumlahkan tiga kekurangan. Samakan penyebut dulu.','<span class="chip w">tepung kurang '+fs(d.cut[0])+'</span> <span class="chip w">susu kurang '+fs(d.cut[2])+'</span> <span class="chip w">mentega kurang 1/4</span>',[[ad(d.cut[0],d.cut[2]),'app','Kekurangan mentega (1/4) belum ikut dijumlahkan.'],[ml(d.cut[0],ml(d.cut[2],F(1,4))),'ops','Kamu mengalikan. Kekurangan yang digabung dijumlahkan.']],OPS.c2e));
+ return L}
+
+/* TANTANGAN 3 · Bagi bahan dengan tepat */
+function c3(){var d=D();show(tag('TANTANGAN 3 · BAGI BAHAN')+'<h2>Bagi dengan tepat</h2>'+banner()+say('Bahan harus dibagi ke beberapa loyang dan wadah. Pembagian bukan sekadar "membalik pecahan". Pembagian bisa berarti <b>membagi rata</b> atau <b>mencari berapa kali muat</b>.')+'<div class="stage" aria-hidden="true">🥛➗🍰</div><div class="ck ing"><div><b>Contoh gelas ukur</b><br>3/4 gelas</div>'+gls(F(3,4))+'</div><div class="act"><button class="btn" data-a="gr" data-v="c3">Mulai Membagi</button></div>',3)}
+function c3Items(){var d=D(),r=d.r,L=[],loy='',i;for(i=0;i<5;i++)loy+=d.p.e;
+ L.push(FRi('c3a','Bagi rata ke 5 loyang','Tepung <b>'+fs(d.n0)+' gelas</b> harus dibagi rata ke <b>5 loyang</b>. Berapa gelas tepung untuk setiap loyang?',r[0],fs(d.n0)+' ÷ 5 = '+fs(r[0])+' gelas per loyang. Cek: 5 × '+fs(r[0])+' = '+fs(d.n0)+'.','Bagi rata artinya setiap loyang mendapat bagian sama besar. Bagi pembilang '+d.n0.n+' dengan 5.',gls(d.n0)+'<div class="stage" style="font-size:1.6rem">'+loy+'</div>',[[ml(d.n0,F(5)),'ops','Kamu mengalikan. Membagi rata ke 5 loyang berarti pembagian.'],[d.n0,'app','Itu total untuk semua loyang. Yang ditanya jatah satu loyang.']],OPS.c3a));
+ L.push(FRi('c3b','Bagi sisa gula ke 3 wadah','Sisa gula <b>1/4 gelas</b> dibagi rata ke <b>3 wadah hiasan</b>. Berapa gelas gula di setiap wadah?',F(1,12),'1/4 ÷ 3 = 1/12 gelas per wadah. Cek: 3 × 1/12 = 3/12 = 1/4.','Bayangkan 1/4 gelas dipotong menjadi 3 bagian sama. Satu gelas penuh berisi 4 bagian seperempat, jadi 1 gelas = 12 bagian kecil.',gls(F(1,4))+' <b>÷ 3 wadah</b>',[[ml(F(1,4),F(3)),'ops','Kamu mengalikan. Membagi rata ke 3 wadah berarti pembagian.'],[F(1,4),'app','Itu jumlah gula seluruhnya. Yang ditanya isi setiap wadah.'],[F(1,3),'kon','1/4 dibagi 3 bukan 1/3. Bagian setiap wadah harus lebih kecil dari 1/4.']],OPS.c3b));
+ L.push(MCi('c3c','Arti pembagian','Kamu punya <b>'+fs(d.X)+' gelas gula</b>. Satu loyang memakai <b>'+fs(r[1])+' gelas</b>. Pembagian <b>'+fs(d.X)+' ÷ '+fs(r[1])+'</b> menjawab pertanyaan apa?',['Berapa kali takaran '+fs(r[1])+' gelas muat di dalam '+fs(d.X)+' gelas (berapa loyang)','Berapa gelas gula yang tersisa setelah dipakai '+fs(r[1])+' gelas','Berapa gelas gula untuk '+fs(r[1])+' loyang'],0,'Pembagian di sini berarti mencari berapa kali takaran '+fs(r[1])+' gelas muat di dalam '+fs(d.X)+' gelas, yaitu jumlah loyang.','Bayangkan gelas takaran '+fs(r[1])+' dituang berulang kali dari gelas besar. Berapa kali bisa dituang?',gls(d.X)+' <b>÷</b> '+gls(r[1]),'kon',OPS.c3c));
+ L.push(FRi('c3d','Berapa loyang bisa dibuat?','Gula <b>'+fs(d.X)+' gelas</b>, satu loyang memakai <b>'+fs(r[1])+' gelas</b>. Berapa loyang yang bisa dibuat? Jawaban boleh pecahan: loyang penuh ditambah sebagian loyang.',d.q,fs(d.X)+' ÷ '+fs(r[1])+' = '+fs(d.q)+' loyang, yaitu 3 loyang penuh dan 1/2 loyang. Cek: '+fs(d.q)+' × '+fs(r[1])+' = '+fs(d.X)+'.','Pikirkan: berapa kali '+fs(r[1])+' muat di dalam '+fs(d.X)+'? Ubah keduanya ke penyebut yang sama lalu bandingkan pembilangnya.',gls(d.X)+'<br><small>Takaran 1 loyang:</small> '+gls(r[1]),[[ml(d.X,r[1]),'ops','Kamu mengalikan. Pertanyaan "berapa kali muat" dijawab dengan pembagian.'],[sb(d.X,r[1]),'ops','Kamu mengurangi. Pertanyaan "berapa kali muat" dijawab dengan pembagian.'],[F(2,7),'kon','Hasil bagi terbalik. Yang ditanya: berapa kali takaran '+fs(r[1])+' muat di dalam '+fs(d.X)+' gelas.']],OPS.c3d));
+ L.push(MCi('c3e','Mengapa hasilnya lebih besar?','Gula hanya '+fs(d.X)+' gelas, tetapi hasil baginya <b>'+fs(d.q)+' loyang</b>, lebih besar dari '+fs(d.X)+'. Mengapa bisa?',['Karena satu loyang hanya memakai sebagian gelas (kurang dari 1 gelas), jadi banyak loyang muat','Karena pembagian selalu menghasilkan bilangan yang lebih kecil','Karena pasti ada kesalahan hitung'],0,'Satu loyang memakai takaran kurang dari 1 gelas, jadi dari '+fs(d.X)+' gelas bisa dibuat lebih dari '+fs(d.X)+' loyang. Membagi dengan pecahan kurang dari 1 menghasilkan bilangan lebih besar.','Bandingkan takaran 1 loyang dengan 1 gelas penuh. Mana yang lebih kecil?',gls(r[1]),'kon',OPS.c3e));
+ L.push(FRi('c3f','Cupcake mini','Sisa mentega <b>3/4 gelas</b>. Satu cupcake mini memakai <b>1/8 gelas</b>. Berapa cupcake mini yang bisa dibuat?',F(6),'3/4 ÷ 1/8 = 6/8 ÷ 1/8 = 6 cupcake mini. Cek: 6 × 1/8 = 6/8 = 3/4.','Ubah 3/4 menjadi perdelapan: 3/4 = 6/8. Ada berapa potong 1/8 di dalamnya?','<span class="gls">'+gl(6,8)+'</span> <b>÷ 1/8</b>',[[ml(F(3,4),F(1,8)),'ops','Kamu mengalikan. Pertanyaan "berapa kali muat" dijawab dengan pembagian.'],[F(1,6),'kon','Hasil bagi terbalik. Yang ditanya: berapa potong 1/8 di dalam 3/4.'],[sb(F(3,4),F(1,8)),'ops','Kamu mengurangi. Pertanyaan "berapa kali muat" dijawab dengan pembagian.']],OPS.c3f));
+ return L}
+
+/* TANTANGAN 4 · Pesanan campuran */
+function ordBox(){return'<div class="ordl"><div><span>👩 Bu Sari</span><b>2 loyang</b></div><div><span>👨 Pak Budi</span><b>1 1/2 loyang</b></div><div><span>👧 Kak Dina</span><b>1/2 loyang</b></div></div>'}
+function c4(){var d=D();show(tag('TANTANGAN 4 · PESANAN CAMPURAN')+'<h2>Tiga pesanan sekaligus</h2>'+banner()+say('Tiga pelanggan datang bersamaan dengan jumlah berbeda. Data soal-soal berikut saling berhubungan, jadi jawabanmu dipakai di soal berikutnya.')+ordBox()+'<div class="ck ing"><div><b>🌾 Tepung per loyang</b><br>'+fs(d.r[0])+' gelas<br>Gudang punya <b>4 gelas</b> tepung</div>'+gls(d.r[0])+'</div><div class="act"><button class="btn" data-a="gr" data-v="c4">Mulai Menghitung</button></div>',4)}
+function c4Items(){var d=D(),r=d.r,L=[];
+ L.push(FRi('c4a','Tepung Pak Budi','Pak Budi memesan <b>1 1/2 loyang</b>. Satu loyang memakai <b>'+fs(r[0])+' gelas tepung</b>. Berapa gelas tepung untuk pesanan Pak Budi?',d.ot[1],'1 1/2 loyang = 3/2 loyang. 3/2 × '+fs(r[0])+' = '+fs(d.ot[1])+' gelas.','Ubah 1 1/2 menjadi 3/2, lalu kalikan pembilang dengan pembilang dan penyebut dengan penyebut.',ordBox(),[[ad(r[0],F(3,2)),'ops','Kamu menjumlahkan. Pesanan 1 1/2 loyang berarti takaran dikali 3/2.'],[ml(F(3),r[0]),'app','Pesanannya 1 1/2 loyang, yaitu 3/2 loyang, bukan 3 loyang.'],[r[0],'app','Itu hanya untuk 1 loyang. Pesanan Pak Budi lebih banyak.']],OPS.c4a));
+ L.push(FRi('c4b','Tepung Kak Dina','Kak Dina memesan <b>1/2 loyang</b>. Berapa gelas tepung untuk pesanan Kak Dina?',d.ot[2],'1/2 × '+fs(r[0])+' = '+fs(d.ot[2])+' gelas. Setengah loyang memakai setengah takaran.','Setengah loyang memakai setengah dari takaran 1 loyang. Kalikan 1/2 dengan '+fs(r[0])+'.',gls(r[0])+' <b>× 1/2</b>',[[r[0],'kon','Itu untuk 1 loyang penuh. Kak Dina hanya memesan setengah loyang.'],[ad(r[0],F(1,2)),'ops','Kamu menjumlahkan. Setengah loyang berarti dikali 1/2.']],OPS.c4b));
+ L.push(FRi('c4c','Total tepung 3 pesanan','Bu Sari (2 loyang) butuh <b>'+fs(d.ot[0])+' gelas</b>, Pak Budi <b>'+fs(d.ot[1])+' gelas</b>, Kak Dina <b>'+fs(d.ot[2])+' gelas</b>. Berapa gelas total tepung?',d.tot,fs(d.ot[0])+' + '+fs(d.ot[1])+' + '+fs(d.ot[2])+' = '+fs(d.tot)+' gelas. Cek: 2 + 1 1/2 + 1/2 = 4 loyang, 4 × '+fs(r[0])+' = '+fs(d.tot)+'.','Jumlahkan tiga pesanan. Samakan penyebut jika berbeda.','<span class="chip">👩 '+fs(d.ot[0])+'</span> <span class="chip">👨 '+fs(d.ot[1])+'</span> <span class="chip">👧 '+fs(d.ot[2])+'</span>',[[ad(d.ot[0],d.ot[1]),'app','Pesanan Kak Dina belum ikut dijumlahkan.'],[ad(d.ot[1],d.ot[2]),'app','Pesanan Bu Sari belum ikut dijumlahkan.'],[ml(d.ot[0],ml(d.ot[1],d.ot[2])),'ops','Kamu mengalikan. Pesanan yang digabung dijumlahkan.']],OPS.c4c));
+ L.push(FRi('c4d','Sisa tepung','Gudang punya <b>4 gelas</b> tepung. Total kebutuhan <b>'+fs(d.tot)+' gelas</b>. Berapa gelas tepung yang tersisa?',d.sisa,'4 − '+fs(d.tot)+' = '+fs(d.sisa)+' gelas sisa.','Sisa = persediaan dikurangi kebutuhan. Ubah 4 menjadi pecahan berpenyebut '+d.tot.d+' jika perlu.',gls(F(4))+' <b>−</b> '+gls(d.tot),[[ad(F(4),d.tot),'ops','Kamu menjumlahkan. Sisa dicari dengan pengurangan.'],[d.tot,'app','Itu total kebutuhan. Yang ditanya sisa dari 4 gelas.']],OPS.c4d));
+ L.push(FRi('c4e','Loyang tambahan','Sisa tepung <b>'+fs(d.sisa)+' gelas</b> dipakai membuat loyang tambahan. Satu loyang memakai <b>'+fs(r[0])+' gelas</b>. Berapa loyang tambahan yang bisa dibuat?',d.ext,fs(d.sisa)+' ÷ '+fs(r[0])+' = '+fs(d.ext)+' loyang. Cek: '+fs(d.ext)+' × '+fs(r[0])+' = '+fs(d.sisa)+'.','Berapa kali takaran '+fs(r[0])+' muat di dalam '+fs(d.sisa)+' gelas? Samakan penyebut lalu bandingkan.',gls(d.sisa)+' <b>÷</b> '+gls(r[0]),[[ml(d.sisa,r[0]),'ops','Kamu mengalikan. Pertanyaan "berapa kali muat" dijawab dengan pembagian.'],[dv(r[0],d.sisa),'kon','Hasil bagi terbalik. Yang ditanya: berapa kali takaran 1 loyang muat di dalam sisa tepung.'],[d.sisa,'app','Itu jumlah sisa tepung, bukan jumlah loyang.']],OPS.c4e));
+ return L}
+
+/* TANTANGAN 5 · Kepala produksi harus memutuskan */
+function c5(){var d=D();show(tag('TANTANGAN 5 · KEPALA PRODUKSI')+'<h2>Pesanan besar siang ini</h2>'+banner()+say('Hari ini ada pesanan <b>6 loyang '+d.p.n+'</b>. Kamu harus memutuskan strategi produksi. Hitung dulu konsekuensinya.')
+ +'<div class="ck"><ul class="l"><li>🌾 Tepung tersedia: <b>'+fs(d.Z)+' gelas</b> (cukup untuk 4 1/2 loyang). Bahan lain cukup.</li><li>🔥 Oven muat <b>2 loyang</b>, sekali panggang <b>3/4 jam</b>.</li><li>🛒 Belanja tepung memakan waktu <b>1/2 jam</b>.</li><li>⏰ Pelanggan mau menunggu paling lama <b>2 1/2 jam</b>.</li></ul></div>'
+ +'<p class="lbl">Tiga strategi</p><ul class="l"><li><b>A</b> · Buat semua 6 loyang sekaligus (belanja dulu).</li><li><b>B</b> · Bagi dua kelompok: 4 loyang dulu, lalu 2 loyang.</li><li><b>C</b> · Buat hanya sebanyak tepung yang ada.</li></ul><div class="act"><button class="btn" data-a="gr" data-v="c5">Hitung Konsekuensi</button></div>',5)}
+function c5Items(){var d=D(),r=d.r,L=[];
+ L.push(FRi('c5a','Strategi A: tepung kurang','Strategi A: buat 6 loyang sekaligus. Kebutuhan tepung <b>6 × '+fs(r[0])+' = '+fs(d.n6)+' gelas</b>. Tepung tersedia <b>'+fs(d.Z)+' gelas</b>. Berapa gelas tepung yang harus dibeli?',d.buyA,fs(d.n6)+' − '+fs(d.Z)+' = '+fs(d.buyA)+' gelas tepung yang harus dibeli.','Kekurangan = kebutuhan dikurangi persediaan.',gls(d.n6)+' <b>vs</b> '+gls(d.Z),[[ad(d.n6,d.Z),'ops','Kamu menjumlahkan. Kekurangan dicari dengan pengurangan.'],[d.n6,'app','Itu total kebutuhan. Kekurangan = kebutuhan dikurangi persediaan.'],[d.Z,'app','Itu persediaan. Yang ditanya kekurangannya.']],OPS.c5a));
+ L.push(FRi('c5b','Strategi A: total waktu','Strategi A: belanja dulu <b>1/2 jam</b>, lalu 6 loyang dipanggang <b>3 kali</b> (2 loyang per panggang, 3/4 jam tiap panggang). Berapa jam total sampai semua kue matang?',d.tA,'3 × 3/4 = 9/4 jam, ditambah 1/2 jam belanja = '+fs(d.tA)+' jam. Itu melewati batas 2 1/2 jam.','Hitung waktu panggang 3 × 3/4 lebih dulu, lalu tambahkan waktu belanja 1/2 jam.','<span class="chip w">🛒 1/2 jam</span> <span class="chip w">🔥 3 × 3/4 jam</span>',[[F(9,4),'app','Waktu belanja 1/2 jam belum ditambahkan. Dalam strategi A, belanja dilakukan sebelum memanggang.'],[ml(F(3),F(1,2)),'ops','Waktu panggang adalah 3 × 3/4, lalu ditambah waktu belanja.']],OPS.c5b));
+ L.push(FRi('c5c','Strategi B: total waktu','Strategi B: kelompok 1 (4 loyang) dipanggang <b>2 kali</b>. Sambil menunggu, kamu belanja tepung (1/2 jam, berjalan bersamaan dengan memanggang). Lalu kelompok 2 (2 loyang) dipanggang <b>1 kali</b>. Berapa jam total?',d.tB,'Belanja dilakukan bersamaan, jadi tidak menambah waktu. 3 panggang × 3/4 = '+fs(d.tB)+' jam. Itu 1/4 jam lebih cepat dari batas 2 1/2 jam.','Hitung semua kali panggang: 2 + 1 = 3 kali, tiap kali 3/4 jam. Belanja berjalan bersamaan, jadi tidak ditambahkan.','<span class="chip">🔥 2 panggang</span> <span class="chip">🛒 bersamaan</span> <span class="chip">🔥 1 panggang</span>',[[F(11,4),'app','Belanja dilakukan sambil kelompok 1 dipanggang, jadi tidak menambah waktu.'],[F(3,2),'app','Itu baru kelompok 1 (2 panggang). Kelompok 2 butuh 1 panggang lagi.']],OPS.c5c));
+ return L}
+var FAC=['⏱️ Waktu','🌾 Bahan tersedia','😊 Semua pelanggan terlayani','💸 Biaya belanja'];
+function strat(d){var late=sb(d.tA,d.dl),early=sb(d.dl,d.tB);return[
+ {id:'A',t:STN.A,l:['Belanja dulu: tepung kurang <b>'+fs(d.buyA)+' gelas</b> (1/2 jam)','6 loyang = 3 kali panggang × 3/4 jam','Total waktu: <b>'+fs(d.tA)+' jam</b>, terlambat '+fs(late)+' jam dari batas '+fs(d.dl)+' jam','Pesanan selesai: <b>6 dari 6</b>']},
+ {id:'B',t:STN.B,l:['Kelompok 1 (4 loyang) memakai tepung yang ada, sisa <b>'+fs(d.leftC)+' gelas</b>','Sambil memanggang, belanja tepung <b>'+fs(d.buyA)+' gelas</b>. Kelompok 2 memakai '+fs(d.leftC)+' + '+fs(d.buyA)+' = '+fs(ad(d.leftC,d.buyA))+' gelas','Total waktu: <b>'+fs(d.tB)+' jam</b>, '+fs(early)+' jam lebih cepat dari batas','Pesanan selesai: <b>6 dari 6</b>']},
+ {id:'C',t:STN.C,l:['Hanya buat <b>4 loyang</b> sesuai tepung yang ada, tidak belanja','Tepung tersisa: <b>'+fs(d.leftC)+' gelas</b>','2 kali panggang = <b>'+fs(d.tC)+' jam</b> (cepat)','Pesanan selesai: <b>4 dari 6</b> (2/3). 2 loyang atau 1/3 pesanan tidak terlayani']}]}
+function decide(){var d=D(),dc=S.dec;if(dc.done)return decided();
+ show(tag('TANTANGAN 5 · KEPUTUSAN')+'<h2>Kepala produksi memutuskan</h2>'+banner()+say('Tiga strategi sudah kamu hitung. Pilih satu, lalu jelaskan alasanmu. Tidak ada pilihan yang tanpa risiko, jadi pikirkan baik-baik!')
+ +strat(d).map(function(c){return'<button class="sc'+(dc.ch===c.id?' sel':'')+'" data-a="chs" data-v="'+c.id+'"><h3>'+c.t+'</h3><ul>'+c.l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></button>'}).join('')
+ +'<p class="lbl">Apa yang kamu pertimbangkan? (boleh lebih dari satu)</p><div class="chips">'+FAC.map(function(f,i){return'<button class="chip pk'+(dc.fac.indexOf(i)>-1?' on':'')+'" data-a="fac" data-v="'+i+'">'+f+'</button>'}).join('')+'</div>'
+ +'<label class="lbl" for="dw">Mengapa kamu memilih strategi itu?</label><textarea id="dw" rows="3" maxlength="300" placeholder="Aku memilih strategi ini karena..." style="width:100%;padding:10px 14px;font:700 1rem var(--fb);border:3px solid var(--line);border-radius:18px">'+esc(dc.why)+'</textarea><div class="chips"><button class="chip pk" data-a="stp" data-v="dw|Aku memilih ini karena waktunya cukup dan semua pesanan selesai.">Waktu cukup</button><button class="chip pk" data-a="stp" data-v="dw|Aku sadar ada pelanggan yang tidak terlayani, tetapi bahan kita terbatas.">Bahan terbatas</button></div>'
+ +'<div id="fb" class="fb"></div><div class="act"><button class="btn" data-a="dsv">Simpan Keputusan</button></div>',5)}
+function chs(v){S.dec.ch=v;Array.prototype.forEach.call(document.querySelectorAll('.sc'),function(e){e.classList.toggle('sel',e.dataset.v===v)});save()}
+function fac(v){var a=S.dec.fac,i=+v,j=a.indexOf(i);if(j>-1)a.splice(j,1);else a.push(i);Array.prototype.forEach.call(document.querySelectorAll('[data-a="fac"]'),function(e){e.classList.toggle('on',a.indexOf(+e.dataset.v)>-1)});save()}
+function stp(v){var a=v.split('|'),e=$('#'+a[0]);e.value=(e.value?e.value+' ':'')+a[1]}
+function dsv(){var dc=S.dec,w=$('#dw').value.trim();dc.why=w;
+ if(!dc.ch){fb('q','<p>Pilih satu strategi dulu.</p>');return}
+ if(w.length<15){fb('q','<p>Tulis alasanmu minimal satu kalimat pendek.</p>');return}
+ dc.done=true;S.pts+=20;save();decided()}
+function decided(){var d=D(),ch=S.dec.ch,c=strat(d).filter(function(x){return x.id===ch})[0],m;
+ m=ch==='B'?'✅ Semua pesanan selesai dan tepat waktu. Kamu menggabungkan hitungan bahan dan waktu dengan baik.':ch==='A'?'⚠️ Semua pesanan selesai, tetapi terlambat 1/4 jam dari batas. Strategi ini masuk akal jika pelanggan mau menunggu sedikit lebih lama.':'⚠️ Tepat waktu dan tidak perlu belanja, tetapi 2 dari 6 pesanan tidak terlayani. Masuk akal jika tidak ada waktu atau uang untuk belanja, namun ada pelanggan yang kecewa.';
+ show(tag('KEPUTUSAN TERSIMPAN')+'<h2>Keputusanmu</h2>'+banner()+'<div class="sc sel" style="cursor:default"><h3>'+c.t+'</h3><ul>'+c.l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><p><b>Alasanmu:</b> '+esc(S.dec.why)+'</p>'+say(m)+say('Setiap strategi punya konsekuensi. Kepala produksi yang baik menghitungnya dulu sebelum memutuskan.',.5)+'<div class="act"><button class="btn" data-a="gc" data-v="eval">Lanjut ke Evaluasi Akhir</button></div>',5)}
+
+/* EVALUASI AKHIR */
+function ev(){show(tag('EVALUASI AKHIR')+'<h2>Ujian Kepala Produksi</h2>'+say('Sekarang ada sembilan soal: hitungan, soal cerita, penalaran, dan strategi. Jawab sebaik mungkin. Jawaban pertamamu dicatat, dan petunjuk boleh dipakai.')+'<div class="stage" aria-hidden="true">🧮📖🤔🧭</div><div class="act"><button class="btn" data-a="gr" data-v="ev">Mulai Evaluasi</button></div>',6)}
+function evItems(){var L=[];
+ L.push(FRi('ev1','Perkalian','Hitung: <b>5/6 × 4</b>',F(10,3),'5/6 × 4 = 20/6 = 3 1/3. Pembilang dikali 4, penyebut tetap.','Kalikan 4 dengan pembilang 5. Penyebut 6 tetap. Sederhanakan atau ubah ke pecahan campuran.','',[[F(29,6),'ops','Kamu menjumlahkan. Tanda soalnya perkalian.'],[F(5,6),'kon','Penyebut tidak ikut dikalikan. Hanya pembilang yang dikali 4.'],[F(5,24),'kon','Penyebut tidak ikut dikalikan. Hanya pembilang yang dikali 4.']],OPS.ev1));
+ L.push(FRi('ev2','Penjumlahan','Hitung: <b>5/6 + 3/4</b>',F(19,12),'5/6 + 3/4 = 10/12 + 9/12 = 19/12 = 1 7/12.','Samakan penyebut dulu. KPK dari 6 dan 4 adalah 12.','',[[F(4,5),'kon','Pembilang dan penyebut tidak dijumlahkan langsung. Samakan penyebut dulu.'],[F(2,3),'kon','Pembilang dan penyebut tidak dijumlahkan langsung. Samakan penyebut dulu.'],[ml(F(5,6),F(3,4)),'ops','Kamu mengalikan. Tanda soalnya penjumlahan.']],OPS.ev2));
+ L.push(FRi('ev3','Pengurangan','Hitung: <b>3 1/4 − 1 5/6</b>',F(17,12),'3 1/4 − 1 5/6 = 39/12 − 22/12 = 17/12 = 1 5/12.','Ubah keduanya menjadi pecahan biasa berpenyebut 12: 39/12 dan 22/12. Lalu kurangkan.','',[[F(31,12),'kon','Pecahan 1/4 lebih kecil dari 5/6, jadi harus meminjam 1 dari bilangan bulat. Jangan membalik urutan pengurangan.'],[F(61,12),'ops','Kamu menjumlahkan. Tanda soalnya pengurangan.']],OPS.ev3));
+ L.push(FRi('ev4','Pembagian','Hitung: <b>3/4 ÷ 1/8</b>. Artinya: ada berapa potong 1/8 di dalam 3/4?',F(6),'3/4 ÷ 1/8 = 6/8 ÷ 1/8 = 6.','Ubah 3/4 menjadi perdelapan: 3/4 = 6/8. Ada berapa potong 1/8?','<span class="gls">'+gl(6,8)+'</span>',[[F(3,32),'ops','Kamu mengalikan. Tanda soalnya pembagian.'],[F(1,6),'kon','Hasil bagi terbalik. Yang ditanya: ada berapa potong 1/8 di dalam 3/4.'],[F(5,8),'ops','Kamu mengurangi. Tanda soalnya pembagian.']],OPS.ev4));
+ L.push(FRi('ev5','Soal cerita: pesanan bertambah','Pak Rudi memesan <b>3 loyang</b>, lalu menambah <b>1 1/2 loyang</b>. Satu loyang memakai <b>2/3 gelas mentega</b>. Berapa gelas mentega seluruhnya?',F(3),'3 + 1 1/2 = 4 1/2 loyang. 4 1/2 × 2/3 = 9/2 × 2/3 = 3 gelas.','Cari dulu total loyang (3 + 1 1/2). Lalu kalikan dengan 2/3.','',[[F(2),'app','Itu hanya untuk 3 loyang. Tambahan 1 1/2 loyang belum dihitung.'],[F(31,6),'ops','Kamu menjumlahkan total loyang dengan takaran. Total loyang harus dikalikan dengan takaran.'],[F(1),'app','Itu hanya untuk tambahan 1 1/2 loyang. Pesanan awal belum dihitung.']],OPS.ev5));
+ L.push(FRi('ev6','Soal cerita: sisa dibagi','Tepung tersedia <b>5 gelas</b>. Pesanan memakai <b>3 5/8 gelas</b>. Sisanya dibagi rata ke <b>3 kantong</b>. Berapa gelas tepung di setiap kantong?',F(11,24),'5 − 3 5/8 = 1 3/8 = 11/8. Lalu 11/8 ÷ 3 = 11/24 gelas per kantong.','Kurangkan dulu: 5 − 3 5/8. Hasilnya dibagi rata ke 3 kantong.','',[[F(11,8),'app','Itu sisa tepung. Belum dibagi ke 3 kantong.'],[F(33,8),'ops','Kamu mengalikan. Membagi rata ke 3 kantong berarti pembagian.'],[F(29,24),'app','Kamu membagi tepung yang terpakai, bukan sisanya.']],OPS.ev6));
+ L.push(MCi('ev7','Penalaran: lebih besar atau kecil?','<b>Tanpa menghitung lengkap:</b> hasil dari <b>2 ÷ 3/8</b> lebih besar atau lebih kecil dari 2?',['Lebih besar dari 2, karena potongan 3/8 lebih kecil dari 1 sehingga muat lebih dari 2 kali','Lebih kecil dari 2, karena pembagian selalu memperkecil bilangan','Sama dengan 2'],0,'2 ÷ 3/8 = 16/3 = 5 1/3. Potongan 3/8 gelas kecil, jadi muat lebih dari 5 kali.','Bandingkan 3/8 dengan 1. Potongan yang lebih kecil muat lebih banyak kali.','','kon',OPS.ev7));
+ L.push(MCi('ev8','Penalaran: periksa hitungan Dina','Dina menghitung <b>3 × 2/5 = 6/15</b>. Apakah hitungan Dina benar?',['Benar, pembilang dan penyebut sama-sama dikali 3','Salah, penyebut tidak ikut dikali 3. Yang benar 6/5 = 1 1/5','Salah, yang benar 5/6'],1,'3 × 2/5 = 6/5 = 1 1/5. Hasil 6/15 sama dengan 2/5, padahal 3 kali 2/5 pasti lebih besar dari 2/5.','Periksa dengan penjumlahan: 2/5 + 2/5 + 2/5. Apakah hasilnya sama dengan 6/15?','','kon',OPS.ev8));
+ L.push(MCi('ev9','Strategi: tepung tidak cukup','Tepung tersedia <b>6 gelas</b>. Tiga pesanan membutuhkan <b>2 1/2</b>, <b>2 1/4</b>, dan <b>1 1/2 gelas</b>. Strategi dan hitungan mana yang paling tepat?',['Total 6 1/4 gelas, kurang 1/4 gelas. Beli 1/4 gelas tepung, lalu kerjakan ketiga pesanan','Total 5 3/4 gelas, tepung cukup dan sisa 1/4 gelas. Kerjakan semua pesanan','Total 6 1/4 gelas, kurang 1/4 gelas. Batalkan pesanan terbesar supaya tidak perlu belanja'],0,'2 1/2 + 2 1/4 + 1 1/2 = 6 1/4. Persediaan 6, jadi kurang 1/4. Membeli 1/4 gelas jauh lebih baik daripada membatalkan satu pesanan.','Jumlahkan tiga pesanan dulu, lalu bandingkan dengan 6 gelas.','','app',OPS.ev9));
+ var tgs=['EVALUASI · HITUNG','EVALUASI · HITUNG','EVALUASI · HITUNG','EVALUASI · HITUNG','EVALUASI · SOAL CERITA','EVALUASI · SOAL CERITA','EVALUASI · PENALARAN','EVALUASI · PENALARAN','EVALUASI · STRATEGI'];
+ L.forEach(function(o,i){o.tg=tgs[i];o.nb=true});return L}
+function explain(){var p=S.pres;
+ function ta(k,q,ph,ch){return'<label class="lbl" for="'+k+'">'+q+'</label><textarea id="'+k+'" rows="3" maxlength="300" placeholder="'+ph+'" style="width:100%;padding:10px 14px;font:700 1rem var(--fb);border:3px solid var(--line);border-radius:18px">'+esc(p[k])+'</textarea><div class="chips">'+ch.map(function(c){return'<button class="chip pk" data-a="stp" data-v="'+k+'|'+c+'">'+c+'</button>'}).join('')+'</div>'}
+ show(tag('EVALUASI · PENJELASAN')+'<h2>Jelaskan dengan katamu</h2>'+say('Dua pertanyaan terakhir. Tulis penjelasanmu sendiri. Tidak ada jawaban yang dihukum.')
+ +ta('e1','1) Mengapa hasil 2 ÷ 3/8 lebih besar dari 2?','Karena...',['Karena potongan 3/8 kecil, jadi muat lebih banyak dalam 2.'])
+ +ta('e2','2) Pada soal tepung 6 gelas dan tiga pesanan, bagaimana kamu memutuskan?','Aku memutuskan dengan...',['Aku menjumlahkan pesanan, lalu membeli tepung yang kurang.'])
+ +'<div id="fb" class="fb"></div><div class="act"><button class="btn" data-a="psv">Simpan Penjelasan</button></div>',6)}
+function psv(){var k=['e1','e2'],i,t;for(i=0;i<2;i++){t=$('#'+k[i]).value.trim();S.pres[k[i]]=t;if(t.length<10){fb('q','<p>Tulis penjelasan untuk nomor '+(i+1)+' dulu, minimal satu kalimat pendek.</p>');return}}
+ S.pts+=15;S.stage='report';save();G.report()}
+
+/* Penilaian */
+function rt(keys){var a=keys.filter(function(k){return S.q[k]}),c=a.filter(function(k){return S.q[k].first===true}).length;return{c:c,n:a.length,rev:a.some(function(k){return S.q[k].rev})}}
+function s4(x){if(!x.n)return'belum';var r=x.c/x.n;return(r>=.85&&!x.rev)?'dikuasai':r>=.5?'mulai':r>0?'latihan':'belum'}
+function opStat(op,evOnly){return rt(Object.keys(OPS).filter(function(k){return OPS[k].indexOf(op)>-1&&S.q[k]&&(!evOnly||k.indexOf('ev')===0)}))}
+function clr(k){var t=(S.pres[k]||S.dec.why||'');if(k==='dec'){t=S.dec.why||'';return t.length>=15&&/(waktu|jam|bahan|tepung|pelanggan|pesanan|kurang|beli|sisa|terlayani|batas)/i.test(t)}
+ t=S.pres[k]||'';if(t.length<15)return false;if(k==='e1')return/(muat|kecil|kurang dari 1|potong|sebagian|lebih banyak)/i.test(t);return/(beli|kurang|tambah|total|jumlah)/i.test(t)}
+function assess(){var A=[],on={x:'Perkalian pecahan','+':'Penjumlahan pecahan','-':'Pengurangan pecahan','/':'Pembagian pecahan'},all,e,i,k,dc=S.dec,ch=dc.ch,ok,lv,ack;
+ ['x','+','-','/'].forEach(function(o){all=opStat(o,false);e=opStat(o,true);A.push([on[o],s4(all),'Semua soal: '+all.c+' dari '+all.n+' benar di jawaban pertama; evaluasi akhir: '+e.c+' dari '+e.n])});
+ ok=ch!=='C';var ot=ch!=='A',cl=clr('dec');ack=/(terlambat|melewati|batas|kecewa|tidak (ter)?layani|tidak kebagian|ditolak|risiko|resiko)/i.test(dc.why||'');
+ lv=(ok&&ot)?(cl?'dikuasai':'mulai'):((cl&&ack)?'mulai':'latihan');if(!ch)lv='belum';
+ A.push(['Mengambil keputusan produksi',lv,ch?('Memilih strategi '+ch+(ok&&ot?': semua pesanan selesai dan tepat waktu':ok?': semua pesanan selesai tetapi terlambat':': tepat waktu tetapi tidak semua pesanan terlayani')):'Belum memilih']);
+ var ec=['e1','e2'].filter(clr).length+(cl?1:0);
+ A.push(['Menjelaskan alasan',ec===3?'dikuasai':ec===2?'mulai':ec===1?'latihan':'belum',ec+' dari 3 penjelasan memuat kata kunci yang sesuai (penilaian awal otomatis; orang tua atau guru dapat membaca jawaban lengkap)']);
+ var ks=Object.keys(S.q),wr=ks.filter(function(k){return S.q[k].first===false}),fx=wr.filter(function(k){return S.q[k].ok&&!S.q[k].rev}).length;
+ A.push(['Memeriksa dan memperbaiki hasil',wr.length?s4({c:fx,n:wr.length,rev:false}):'dikuasai',wr.length?fx+' dari '+wr.length+' soal yang salah di awal berhasil diperbaiki sendiri':'Tidak ada kesalahan yang perlu diperbaiki']);
+ var er={hit:0,kon:0,ops:0,app:0},hn=0,kon=[];ks.forEach(function(k){var b=S.q[k];hn+=b.hints;b.err.forEach(function(x){if(er[x]!=null)er[x]++});if(b.err.indexOf('kon')>-1)kon.push(b.t)});
+ return{aspects:A,errors:er,hints:hn,kon:kon}}
+function secs(r){var m=Math.floor(r.seconds/60);return(m?m+' menit ':'')+(r.seconds%60)+' detik'}
+function finish(){var a=assess(),now=new Date().toISOString(),d=D(),r={schema:1,stageId:'06-tantangan-toko-kue',missionId:'piknik-pecahan',participantCode:P.code,nickname:P.nickname,status:'completed',source:S.src,startedAt:new Date(S.t0).toISOString(),completedAt:now,seconds:Math.round(S.sec),points:S.pts,shopName:S.shop.name,product:d.p.n,decision:{ch:S.dec.ch,fac:S.dec.fac,why:S.dec.why},presentation:S.pres,aspects:a.aspects,errorTypes:a.errors,hintsTotal:a.hints,conceptErrors:a.kon,answers:S.q,sent:false,sentAt:null,sentToServer:false};
+ jset(KK,r);var q=jget(OB,[]);q.push({type:'stage.completed',at:now,missionId:r.missionId,payload:r});jset(OB,q);return r}
+
+/* Laporan */
+function repHtml(r){var d=D(),s=S.shop,th=TH[s.theme],q=S.q,i,L=r.decision.ch,
+ H=function(t){return'<h3 class="rh">'+t+'</h3>'},
+ tb=function(head,rows){return'<div style="overflow-x:auto"><table class="rep"><tr>'+head.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>'+rows.map(function(rw){return'<tr>'+rw.map(function(x){return'<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'},
+ mark=function(k){var b=q[k];return b?(esc(b.fin==null?'-':b.fin)+' '+(b.rev?'(ditunjukkan)':b.first?'✓':'(diperbaiki)')):'-'},
+ sec=function(k){return Math.round((q[k]?q[k].ms:0)/1000)},h='',c;
+ h+='<div id="card" style="border:4px solid '+th[2]+';background:#fff;padding:12px"><div class="shop big" style="background:'+th[1]+';border-color:'+th[2]+'"><span class="lg">'+LOGOS[s.logo]+'</span><b>'+esc(s.name)+'</b><span class="lg">'+d.p.e+'</span></div><h3 style="font:800 1.15rem var(--fd);color:var(--forest);text-align:center;margin:8px 0">LAPORAN KEPALA PRODUKSI TOKO KUE</h3>';
+ h+=H('1. Data toko dan produk')+'<p><b>Kepala produksi:</b> '+esc(r.nickname)+' ('+esc(r.participantCode)+')<br><b>Toko:</b> '+esc(s.name)+'<br><b>Produk:</b> '+d.p.e+' '+d.p.n+'<br><b>Sumber data:</b> '+(S.src==='sim'?'DATA SIMULASI (bukan hasil proyek 05)':'hasil Proyek Toko Kue (HTML 05)')+(S.o5?'<br><b>Pesanan proyek 05:</b> '+S.o5.initial+' + '+S.o5.added+' = '+S.o5.total+' loyang':'')+'<br><b>Tanggal:</b> '+esc(new Date(r.completedAt).toLocaleDateString('id-ID'))+' · <b>Durasi:</b> '+secs(r)+' · <b>Poin:</b> '+r.points+'</p>';
+ h+=H('2. Pesanan yang diselesaikan')+tb(['Tantangan','Pesanan','Total'],[['1 · Pesanan berubah','2 loyang + 3 loyang tambahan','<b>5 loyang</b>'],['4 · Pesanan campuran','Bu Sari 2, Pak Budi 1 1/2, Kak Dina 1/2 loyang','<b>4 loyang</b>'],['5 · Pesanan besar','6 loyang dengan batas waktu 2 1/2 jam','<b>6 loyang</b>']]);
+ h+=H('3. Perhitungan kebutuhan bahan (5 loyang)')+tb(['Bahan','Resep 1 loyang','Perhitungan','Jawabanmu'],ING.map(function(x,j){return[x[1]+' '+x[0],fs(d.r[j])+' gelas','5 × '+fs(d.r[j])+' = <b>'+fs(d.need[j])+'</b>',mark(['c1c','c1g','c1s','c1m'][j])]}));
+ h+='<p><b>Pesanan campuran (tepung):</b></p>'+tb(['Pesanan','Loyang','Tepung (gelas)'],[['👩 Bu Sari','2',fs(d.ot[0])],['👨 Pak Budi','1 1/2',fs(d.ot[1])+' '+(q.c4a?(q.c4a.first?'✓':''):'')],['👧 Kak Dina','1/2',fs(d.ot[2])],['<b>Total</b>','<b>4</b>','<b>'+fs(d.tot)+'</b> (jawabanmu: '+mark('c4c')+')'],['Persediaan gudang','','4'],['Sisa tepung','','<b>'+fs(d.sisa)+'</b> (jawabanmu: '+mark('c4d')+')'],['Loyang tambahan dari sisa','','<b>'+fs(d.ext)+'</b> loyang (jawabanmu: '+mark('c4e')+')']]);
+ h+=H('4. Persediaan dan kekurangan (5 loyang)')+tb(['Bahan','Butuh','Tersedia','Selisih','Tindakan'],ING.map(function(x,j){var sh=d.cut[j].n>0;return[x[1]+' '+x[0],fs(d.need[j]),fs(d.stock[j]),sh?'<span class="bad">kurang '+fs(d.cut[j])+'</span>':'<span class="good">sisa '+fs(sb(d.stock[j],d.need[j]))+'</span>',sh?'beli '+fs(d.cut[j]):'cukup']}))+'<p>Total bahan yang harus dibeli: <b>'+fs(d.buy)+' gelas</b> (jawabanmu: '+mark('c2e')+').</p>';
+ h+=H('5. Strategi produksi yang dipilih')+(L?'<div class="ck"><b>'+STN[L]+'</b><ul class="l">'+strat(d).filter(function(x){return x.id===L})[0].l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><p><b>Alasan:</b> '+esc(r.decision.why)+'</p><p><b>Yang dipertimbangkan:</b> '+(r.decision.fac.length?r.decision.fac.map(function(j){return FAC[j]}).join(', '):'tidak dipilih')+'</p></div>':'<p>Belum memilih strategi.</p>');
+ h+=H('6. Hasil evaluasi akhir');
+ var evk=Object.keys(q).filter(function(k){return k.indexOf('ev')===0}).sort();
+ h+=tb(['Soal','Jawaban pertama','Jawaban akhir','Coba','Jenis salah','Petunjuk','Detik'],evk.map(function(k){var b=q[k],cnt={};b.err.forEach(function(x){cnt[x]=(cnt[x]||0)+1});return[cut(b.t,28),cut(b.ans,34),cut(b.fin,34)+(b.rev?' (ditunjukkan)':''),b.tries,Object.keys(cnt).map(function(x){return TG[x]+' ×'+cnt[x]}).join(', ')||'-',b.hints,sec(k)]}));
+ h+='<p><b>Penjelasan anak:</b><br>1) '+esc(S.pres.e1||'-')+'<br>2) '+esc(S.pres.e2||'-')+'</p>';
+ h+='<p><b>Ringkasan per bagian:</b></p>'+tb(['Bagian','Soal','Benar di jawaban pertama','Total percobaan','Petunjuk','Durasi (detik)'],GR.map(function(z){var ks=Object.keys(q).filter(function(k){return k.indexOf(z[0])===0}),a=rt(ks),tr=0,hn=0,ms=0;ks.forEach(function(k){tr+=q[k].tries;hn+=q[k].hints;ms+=q[k].ms});return[z[1],a.n,a.c,tr,hn,Math.round(ms/1000)]}));
+ h+=H('7. Kemampuan pada setiap operasi dan aspek')+tb(['Aspek','Hasil'],r.aspects.map(function(a){return'<b>'+a[0]+'</b><br><small>'+a[2]+'</small>'}).map(function(x,j){return[x,SL[r.aspects[j][1]][0]+' '+SL[r.aspects[j][1]][1]]}));
+ var dk=r.aspects.filter(function(a){return a[1]==='dikuasai'}).map(function(a){return a[0]}),ms2=r.aspects.filter(function(a){return a[1]==='mulai'}).map(function(a){return a[0]}),lt=r.aspects.filter(function(a){return a[1]==='latihan'||a[1]==='belum'}).map(function(a){return a[0]});
+ h+=H('8. Kemampuan yang sudah dikuasai dan yang masih perlu latihan')+'<p><b>🌟 Sudah dikuasai:</b> '+(dk.length?dk.join(', '):'belum ada')+'.<br><b>👍 Mulai memahami (perlu pengulangan):</b> '+(ms2.length?ms2.join(', '):'-')+'.<br><b>🔁 Masih perlu latihan:</b> '+(lt.length?lt.join(', '):'-')+'.'+(r.conceptErrors.length?'<br><b>Soal dengan kesalahan konsep:</b> '+r.conceptErrors.map(function(t){return esc(t)}).join('; ')+'.':'')+'<br><b>Petunjuk dipakai:</b> '+r.hintsTotal+' kali.</p>';
+ h+='<p style="font-size:.78rem;margin:8px 0 0">Penilaian dihitung otomatis dari jawaban pertama. Jawaban yang harus ditunjukkan caranya tidak dihitung sebagai kuasai. Jawaban tertulis belum dinilai orang dewasa. Resep adalah simulasi untuk belajar pecahan. Dibuat di Damping Mission.</p></div>';
+ return h}
+function report(r,back){RES=r;show(tag('LAPORAN')+'<h2>Laporan Kepala Produksi</h2>'+say('Inilah laporan hasil kerjamu hari ini. Kamu bisa mencetaknya atau menyimpannya sebagai PDF.')+repHtml(r)+'<div class="act"><button class="btn" data-a="prn">🖨️ Cetak / Simpan PDF</button><button class="btn" data-a="'+(back===true?'rback':'toclose')+'">'+(back===true?'Kembali':'Lanjut ke Penutup ›')+'</button></div><p class="chip w">Pada jendela cetak, pilih "Simpan sebagai PDF" untuk menyimpan laporan.</p>',6)}
+function prn(){try{window.print()}catch(e){}}
+
+/* Penutup dan pengiriman */
+function pmsg(){var r=RES,e=r.errorTypes,L=['Halo, ini Laporan Kepala Produksi Toko Kue dari '+r.nickname+(hasP?' (kode '+r.participantCode+')':'')+'.','Toko: '+r.shopName+'. Produk: '+r.product+(r.source==='sim'?' (data simulasi)':''),'Strategi produksi: '+(r.decision.ch?STN[r.decision.ch]:'belum memilih'),'Alasan: '+(r.decision.why||'').slice(0,150),'--- Penilaian ---'];
+ r.aspects.forEach(function(a){L.push(a[0]+': '+SL[a[1]][1])});
+ L.push('Jenis kesalahan: menghitung '+e.hit+', konsep '+e.kon+', operasi '+e.ops+', penerapan '+e.app);
+ L.push('Penjelasan anak: (1) '+(r.presentation.e1||'').slice(0,120)+' (2) '+(r.presentation.e2||'').slice(0,120));
+ L.push('Poin: '+r.points+'. Durasi: '+secs(r)+'. Petunjuk dipakai: '+r.hintsTotal+' kali.');return L.join('\n').slice(0,3000)}
+function result(r){RES=r;var sent=!!r.sent;
+ show('<div class="center">'+tag('MISI BESAR SELESAI')+'<h2>KEPALA PRODUKSI<br>TOKO KUE</h2>'+av()+'<p style="margin:2px 0">'+esc(r.nickname)+' · '+esc(r.participantCode)+'</p>'+banner(1)+'<div class="pts">'+r.points+'</div><p>poin</p></div>'
+ +say('Hari ini kamu bukan hanya membuat kue di atas kertas.')+say('Kamu belajar menghadapi perubahan, menghitung kebutuhan, dan mengambil keputusan.',.5)+say('Itulah kemampuan seorang pemecah masalah!',1)
+ +'<p class="lbl">Ringkasan kemampuan</p><div style="overflow-x:auto"><table class="rep">'+r.aspects.map(function(a){return'<tr><td><b>'+a[0]+'</b></td><td>'+SL[a[1]][0]+' '+SL[a[1]][1]+'</td></tr>'}).join('')+'</table></div>'
+ +'<div class="act"><button class="btn" data-a="vr">Lihat Laporan Lengkap</button></div>'
+ +(sent?'<p class="fb ok">✅ Laporan sudah dikirim ke WhatsApp. Hebat!</p>':'<p class="chip w"><b>Untuk orang tua/wali:</b> tekan tombol di bawah, pilih WhatsApp, lalu pilih kontak penyelenggara <b>'+WAV+'</b> dan tekan kirim di WhatsApp. Laporan baru sampai setelah tombol kirim di WhatsApp ditekan.</p><div class="act"><button class="btn" data-a="pwa">Kirim Ringkasan ke WhatsApp</button></div><div class="fb q" id="cf" hidden><p>Sudah menekan tombol kirim di WhatsApp?</p><div class="act"><button class="btn" data-a="psent">Sudah terkirim</button><button class="link" data-a="pno">Belum</button></div></div>')
+ +'<p class="chip w">Hasil tersimpan di perangkat ini dan belum terkirim ke sistem Damping, karena sistemnya belum terhubung.</p>',6)}
+function pwa(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(pmsg()),'_blank','noopener');RES.how='wa_manual';$('#cf').hidden=false;$('#cf').scrollIntoView({block:'nearest'})}
+function psent(){var now=new Date().toISOString();RES.sent=true;RES.sentAt=now;jset(KK,RES);var q=jget(OB,[]);q.push({type:'result.sent_confirmed',at:now,missionId:RES.missionId,payload:{stageId:RES.stageId,participantCode:RES.participantCode,via:RES.how||'wa'}});jset(OB,q);result(RES)}
+
+var G={story:story,recap:recap,c1:c1,c2:c2,c3:c3,c4:c4,c5:c5,decide:decide,eval:ev,explain:explain,report:function(){report(jget(KK,null)||finish(),false)},result:function(){result(jget(KK,null)||finish())}};
+var CFG={c1:[c1Items,'TANTANGAN 1 · PESANAN BERUBAH',1,'c2'],c2:[c2Items,'TANTANGAN 2 · BAHAN TIDAK CUKUP',2,'c3'],c3:[c3Items,'TANTANGAN 3 · BAGI BAHAN',3,'c4'],c4:[c4Items,'TANTANGAN 4 · PESANAN CAMPURAN',4,'c5'],c5:[c5Items,'TANTANGAN 5 · KEPALA PRODUKSI',5,'decide'],ev:[evItems,'EVALUASI AKHIR',6,'explain']};
+var A={beat:function(){nm();bi++;story()},s1:function(){nm();go('recap')},gc:function(v){go(v)},gr:function(v){var c=CFG[v];run(mk(c[0](),c[1],c[2]),0,function(){go(c[3])})},simp:simp,simgo:simgo,rl:function(){S.src=null;recap()},sel:sel,ck:ck,hnt:hnt,rv:rv,inx:inx,chs:chs,fac:fac,dsv:dsv,stp:stp,psv:psv,prn:prn,toclose:function(){go('result')},rback:function(){result(jget(KK,null)||RES)},vr:function(){report(jget(KK,null)||RES,true)},pwa:pwa,psent:psent,pno:function(){$('#cf').hidden=true}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)});
+var sv=jget(KS,null),dn=jget(KK,null);
+if(dn&&dn.status==='completed'&&sv&&sv.shop&&sv.shop.prod!=null){S=sv;S.last=Date.now();result(dn)}
+else if(sv&&sv.stage&&sv.stage!=='story'&&G[sv.stage]&&(sv.stage==='recap'||sv.src)){S=sv;S.last=Date.now();G[sv.stage]()}
+else{reset();story()}
+})();
+</script>
+</body>
+</html>
